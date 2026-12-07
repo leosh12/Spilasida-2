@@ -11,9 +11,71 @@
 
 
 <body>
-    <h3 class="teal-text darken-5">Search:</h3>
-    <div class="divider teal darken-2"></div>
+    <div class="container">
+        <h3 class="teal-text darken-5">Search:</h3>
+        <div class="divider teal darken-2"></div>
     
+        <h6 class="teal-text darken-5">Category</h6>
+        <div class="row" id="categories" data-mode="multi">
+            <div class="col s6 m3">
+                <div class="card selectable-card hoverable" data-value="trick-taking" tabindex="0" role="checkbox" aria-checked="false">
+                    <div class="card-content center-align">
+                        <span class="card-title">Category1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s6 m3">
+                <div class="card selectable-card hoverable" data-value="rummy" tabindex="0" role="checkbox" aria-checked="false">
+                    <div class="card-content center-align">
+                        <span class="card-title">Category2</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h6 class="teal-text darken-5">Number of players</h6>
+        <div class="row" id="players" data-mode="single">
+            <div class="col s3 m2">
+                <div class="card selectable-card hoverable" data-value="1" tabindex="0" role="radio" aria-checked="false">
+                    <div class="card-content center-align">
+                        <span class="card-title">1P</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s3 m2">
+            <div class="card selectable-card hoverable" data-value="2" tabindex="0" role="radio" aria-checked="false">
+                <div class="card-content center-align">
+                    <span class="card-title">2P</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col s3 m2">
+            <div class="card selectable-card hoverable" data-value="3" tabindex="0" role="radio" aria-checked="false">
+                <div class="card-content center-align">
+                    <span class="card-title">3P</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col s3 m2">
+            <div class="card selectable-card hoverable" data-value="4+" tabindex="0" role="radio" aria-checked="false">
+                <div class="card-content center-align">
+                    <span class="card-title">4+</span>
+                </div>
+            </div>
+        </div>
+
+        </div>
+
+        <button id="search-btn" class="btn waves-effect waves-light">
+            Search <i class="material-icons right">search</i>
+        </button>
+        
+    </div>
+
     <h3 class="teal-text darken-5">Games:</h3>
     <div class="divider teal darken-2"></div>
 
