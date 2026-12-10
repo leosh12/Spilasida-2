@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>spilasida</title>
 
-    <link type="text/css" rel="stylesheet" href="../static/css/materialize.min.css"  media="screen,projection"/>
+    <link type="text/css" rel="stylesheet" href="../static/css/materialize.min.css" media="screen,projection"/>
     <link type="text/css" rel="stylesheet" href="../static/css/style.css" media="screen,projection"/>
 </head>
 
@@ -13,73 +13,52 @@
 
     <nav class="teal">
         <div class="nav-wrapper container">
-            <h3 class="nav-text">spilasida</h3>
+            <a href="/"><h3 class="nav-text">spilasida</h3></a>
         </div>
     </nav>
-    
+
     <div class="container">
-        <h3 class="teal-text darken-5">Search:</h3>
-        <div class="divider teal darken-2"></div>
-    
-        <h6 class="teal-text darken-5">Category</h6>
-        <div class="row" id="categories" data-mode="multi">
-            <div class="col s6 m3">
-                <div class="card selectable-card hoverable" data-value="trick-taking" tabindex="0" role="checkbox" aria-checked="false">
-                    <div class="card-content center-align">
-                        <span class="card-title">Category1</span>
-                    </div>
+        <form method="get" action="/">
+            <h3 class="teal-text darken-5">Search:</h3>
+            <div class="divider teal darken-2"></div>
+
+            <h6 class="teal-text darken-5">Category</h6>
+            <div class="row" id="categories">
+                {% for c in categories %}
+                <div class="col s6 m3">
+                    <label class="choice">
+                        <input type="checkbox" name="category" value="{{ c.value }}"
+                               {% if c.value in selected_categories %}checked{% endif %}>
+                        <div class="card selectable-card hoverable">
+                            <div class="card-content center-align">
+                                <span class="card-title">{{ c.label }}</span>
+                            </div>
+                        </div>
+                    </label>
                 </div>
+                {% endfor %}
             </div>
 
-            <div class="col s6 m3">
-                <div class="card selectable-card hoverable" data-value="rummy" tabindex="0" role="checkbox" aria-checked="false">
-                    <div class="card-content center-align">
-                        <span class="card-title">Category2</span>
-                    </div>
+            <h6 class="teal-text darken-5">Number of players</h6>
+            <div class="row" id="players">
+                {% for n in player_options %}
+                <div class="col s3 m2">
+                    <label class="choice">
+                        <input type="radio" name="players" value="{{ n }}"
+                               {% if selected_players == n %}checked{% endif %}>
+                        <div class="card selectable-card hoverable">
+                            <div class="card-content center-align">
+                                <span class="card-title">{{ n }}P{% if loop.last %}+{% endif %}</span>
+                            </div>
+                        </div>
+                    </label>
                 </div>
-            </div>
-        </div>
-
-        <h6 class="teal-text darken-5">Number of players</h6>
-        <div class="row" id="players" data-mode="single">
-            <div class="col s3 m2">
-                <div class="card selectable-card hoverable" data-value="1" tabindex="0" role="radio" aria-checked="false">
-                    <div class="card-content center-align">
-                        <span class="card-title">1P</span>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
 
-            <div class="col s3 m2">
-            <div class="card selectable-card hoverable" data-value="2" tabindex="0" role="radio" aria-checked="false">
-                <div class="card-content center-align">
-                    <span class="card-title">2P</span>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col s3 m2">
-            <div class="card selectable-card hoverable" data-value="3" tabindex="0" role="radio" aria-checked="false">
-                <div class="card-content center-align">
-                    <span class="card-title">3P</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col s3 m2">
-            <div class="card selectable-card hoverable" data-value="4+" tabindex="0" role="radio" aria-checked="false">
-                <div class="card-content center-align">
-                    <span class="card-title">4P+</span>
-                </div>
-            </div>
-        </div>
-
-        </div>
-
-        <button id="search-btn" class="btn waves-effect waves-light">
-            Search <i class="material-icons right">search</i>
-        </button>
-        
+            <button type="submit" id="search-btn" class="btn waves-effect waves-light">Search</button>
+            <a href="/" class="btn-flat">Clear</a>
+        </form>
     </div>
 
     <div class="container">
@@ -91,19 +70,15 @@
                 <th class="teal-text darken-5 game-header-text">Card name:</th>
             </thead>
             <tbody>
-            <!-- change this later to automatically put all the games from the database into here-->
+                {% for g in games %}
                 <tr>
-                <td><a href="index.html" class="green-text darken-4 game-text">game1</a></td>
+                    <td><a href="/game/{{ g.slug }}" class="green-text darken-4 game-text">{{ g.name }}</a></td>
                 </tr>
+                {% else %}
                 <tr>
-                <td><a href="index.html" class="green-text darken-4 game-text">game2</a></td>
+                    <td>No games match those filters. Try fewer categories or a different player count.</td>
                 </tr>
-                <tr>
-                <td><a href="index.html" class="green-text darken-4 game-text">game3</a></td>
-                </tr>
-                <tr>
-                <td><a href="index.html" class="green-text darken-4 game-text">game4</a></td>
-                </tr>
+                {% endfor %}
             </tbody>
         </table>
     </div>
