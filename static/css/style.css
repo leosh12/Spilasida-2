@@ -8,6 +8,11 @@
     font-size: large;
 }
 
+.card-title {
+    font-weight: bolder;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
 .nav-text {
     padding: 0;
     margin: 0;

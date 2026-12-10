@@ -31,7 +31,7 @@
                                {% if c.value in selected_categories %}checked{% endif %}>
                         <div class="card selectable-card hoverable">
                             <div class="card-content center-align">
-                                <span class="card-title">{{ c.label }}</span>
+                                <span class="card-title black-text">{{ c.label }}</span>
                             </div>
                         </div>
                     </label>
@@ -48,7 +48,7 @@
                                {% if selected_players == n %}checked{% endif %}>
                         <div class="card selectable-card hoverable">
                             <div class="card-content center-align">
-                                <span class="card-title">{{ n }}P{% if loop.last %}+{% endif %}</span>
+                                <span class="card-title black-text">{{ n }}P{% if loop.last %}+{% endif %}</span>
                             </div>
                         </div>
                     </label>
@@ -67,7 +67,7 @@
 
         <table class="highlight grey lighten-2">
             <thead>
-                <th class="teal-text darken-5 game-header-text">Card name:</th>
+                <th class="teal-text darken-5 game-header-text">Game name:</th>
             </thead>
             <tbody>
                 {% for g in games %}
