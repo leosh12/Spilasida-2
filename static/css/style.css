@@ -13,8 +13,18 @@
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+.card-text {
+    font-size: medium;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.card-header {
+    font-size: x-large;
+    font-weight: bold;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
 .nav-text {
     padding: 0;
     margin: 0;
-
 }

@@ -27,12 +27,12 @@
             {{ game.category|replace('-', ' ')|title }} ·
             {% if game.min == game.max %}{{ game.min }}{% else %}{{ game.min }}–{{ game.max }}{% endif %} players
         </p>
-        <p>{{ game.summary }}</p>
+        <p class="card-text green-text text-darken-4">{{ game.summary }}</p>
 
-        <h5 class="teal-text darken-5">Rules</h5>
+        <h5 class="card-header teal-text text-darken-2">Rules</h5>
         <ol>
             {% for step in game.rules %}
-            <li>{{ step }}</li>
+            <li class="card-text green-text text-darken-4">{{ step }}</li>
             {% endfor %}
         </ol>
     </div>

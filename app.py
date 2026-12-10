@@ -50,9 +50,9 @@ GAMES = [
         "min": 2, "max": 6,
         "summary": "Draw, meld sets and runs, and be first to empty your hand.",
         "rules": [
-            "Deal cards (fewer per player as the table grows).",
+            "Deal cards. fewer cards per player depending on how many are playing (10 for two players. 7 for three to four players. 6 for five to six players. etc.).",
             "On your turn, draw from the stock or discard pile.",
-            "Lay down sets or runs, and add cards to existing melds.",
+            "Lay down sets of cards or runs, and add cards to existing melds.",
             "Finish by discarding your last card; others score their remaining cards.",
         ],
     },
@@ -74,7 +74,7 @@ GAMES = [
         "name": "Klondike Solitaire",
         "category": "solitaire",
         "min": 1, "max": 1,
-        "summary": "The classic one-player game: sort the whole deck into four suit piles.",
+        "summary": "The classic one-player gameþ sort the whole deck into four suit piles :]",
         "rules": [
             "Deal seven columns of 1 to 7 cards each; only the top card of each column is face up.",
             "Build columns downward in alternating colors (red on black, black on red).",

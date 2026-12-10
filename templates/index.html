@@ -11,7 +11,7 @@
 
 <body>
 
-    <nav class="teal">
+    <nav class="teal darken-2">
         <div class="nav-wrapper container">
             <a href="/"><h3 class="nav-text">spilasida</h3></a>
         </div>
@@ -31,7 +31,7 @@
                                {% if c.value in selected_categories %}checked{% endif %}>
                         <div class="card selectable-card hoverable">
                             <div class="card-content center-align">
-                                <span class="card-title black-text">{{ c.label }}</span>
+                                <span class="card-title green-text text-darken-4">{{ c.label }}</span>
                             </div>
                         </div>
                     </label>
@@ -48,7 +48,7 @@
                                {% if selected_players == n %}checked{% endif %}>
                         <div class="card selectable-card hoverable">
                             <div class="card-content center-align">
-                                <span class="card-title black-text">{{ n }}P{% if loop.last %}+{% endif %}</span>
+                                <span class="card-title green-text text-darken-4">{{ n }}P{% if loop.last %}+{% endif %}</span>
                             </div>
                         </div>
                     </label>
