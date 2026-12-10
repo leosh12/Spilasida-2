@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ game.name }} – spilasida</title>
+
+    <link type="text/css" rel="stylesheet" href="../static/css/materialize.min.css" media="screen,projection"/>
+    <link type="text/css" rel="stylesheet" href="../static/css/style.css" media="screen,projection"/>
+</head>
+
+<body>
+
+    <nav class="teal">
+        <div class="nav-wrapper container">
+            <a href="/"><h3 class="nav-text">spilasida</h3></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <p><a href="/" class="green-text darken-4">&larr; Back to search</a></p>
+
+        <h3 class="teal-text darken-5">{{ game.name }}</h3>
+        <div class="divider teal darken-2"></div>
+
+        <p class="grey-text">
+            {{ game.category|replace('-', ' ')|title }} ·
+            {% if game.min == game.max %}{{ game.min }}{% else %}{{ game.min }}–{{ game.max }}{% endif %} players
+        </p>
+        <p>{{ game.summary }}</p>
+
+        <h5 class="teal-text darken-5">Rules</h5>
+        <ol>
+            {% for step in game.rules %}
+            <li>{{ step }}</li>
+            {% endfor %}
+        </ol>
+    </div>
+
+    <script type="text/javascript" src="../static/js/materialize.min.js"></script>
+</body>
+</html>
